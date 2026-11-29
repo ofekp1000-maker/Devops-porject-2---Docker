@@ -1,3 +1,3 @@
 {{- define "app.fullname" -}}
-{{- printf "%s-python-app" .Release.Name -}}
+{{- .Release.Name -}}
 {{- end -}}

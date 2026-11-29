@@ -1,10 +1,10 @@
-{{- if .Values.ingress.enabled -}}
+{{- if .Values.ingress.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ include "app.fullname" . }}
   labels:
-    app: python-app
+    app: {{ .Release.Name }}
 spec:
   rules:
     - host: {{ .Values.ingress.host }}
@@ -17,4 +17,4 @@ spec:
                 name: {{ include "app.fullname" . }}
                 port:
                   number: {{ .Values.service.port }}
-{{- end -}}
+{{- end }}
