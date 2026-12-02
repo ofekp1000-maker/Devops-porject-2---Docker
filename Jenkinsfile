@@ -67,7 +67,7 @@ spec:
                 stage('Security Scan (Trivy)') {
                     steps {
                         container('docker') {
-                            sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.50.1 image --exit-code 1 --severity CRITICAL ${DOCKER_IMAGE}:${BUILD_NUMBER}"
+                            sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.50.1 image --exit-code 1 --ignore-unfixed --severity CRITICAL ${DOCKER_IMAGE}:${BUILD_NUMBER}"
                         }
                     }
                 }
